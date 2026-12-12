@@ -1,0 +1,1317 @@
+======================================================================
+Test Case 1 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a device is registered with its asset ID, device type, issue and priority, and stored with the status Available.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Display all devices
+    Select menu option 4 (Display All Devices).
+  Expected Result: The program prints "1001 | Laptop | Overheating | Available | Priority: 2".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 1 passes.
+
+======================================================================
+Test Case 2 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a second device that reuses an asset ID already in the register is refused.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Attempt to add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Error: Asset ID already exists!".
+
+Step 3: Display all devices
+    Select menu option 4 (Display All Devices).
+  Expected Result: The program prints "1001 | Laptop | Overheating | Available | Priority: 2".
+
+Step 4: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 2 passes.
+
+======================================================================
+Test Case 3 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that an asset ID of zero is refused.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Attempt to add device 0
+    Select menu option 1 (Add New Device).
+    Enter 0 as the asset ID.
+  Expected Result: The program prints "Invalid asset id".
+
+Step 2: Display all devices
+    Select menu option 4 (Display All Devices).
+  Expected Result: The program prints "No devices".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 3 passes.
+
+======================================================================
+Test Case 4 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a priority outside the range 1 to 3 is refused.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Attempt to add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter PC as the device type.
+    Enter No display as the issue.
+    Enter 4 as the priority.
+  Expected Result: The program prints "Invalid priority".
+
+Step 2: Display all devices
+    Select menu option 4 (Display All Devices).
+  Expected Result: The program prints "No devices".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 4 passes.
+
+======================================================================
+Test Case 5 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that the register prints in ascending asset ID order after the devices are added out of order.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 3001
+    Select menu option 1 (Add New Device).
+    Enter 3001 as the asset ID.
+    Enter Printer as the device type.
+    Enter Paper jam as the issue.
+    Enter 1 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 3: Add device 2001
+    Select menu option 1 (Add New Device).
+    Enter 2001 as the asset ID.
+    Enter PC as the device type.
+    Enter No display as the issue.
+    Enter 3 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 4: Display all devices
+    Select menu option 4 (Display All Devices).
+  Expected Result:
+"1001 | Laptop | Overheating | Available | Priority: 2"
+"2001 | PC | No display | Available | Priority: 3"
+"3001 | Printer | Paper jam | Available | Priority: 1"
+
+Step 5: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 5 passes.
+
+======================================================================
+Test Case 6 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a registered device is found by asset ID and an unregistered one is reported.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Search for device 1001
+    Select menu option 3 (Search Device).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "1001 | Laptop | Overheating | Available | Priority: 2".
+
+Step 3: Search for device 9999
+    Select menu option 3 (Search Device).
+    Enter 9999 as the asset ID.
+  Expected Result: The program prints "Device not found!".
+
+Step 4: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 6 passes.
+
+======================================================================
+Test Case 7 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a search is made on an empty register.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Search for device 1001
+    Select menu option 3 (Search Device).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device not found!".
+
+Step 2: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 7 passes.
+
+======================================================================
+Test Case 8 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that two devices are queued and the waiting queue is displayed with its front device and total.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1002
+    Select menu option 1 (Add New Device).
+    Enter 1002 as the asset ID.
+    Enter PC as the device type.
+    Enter No display as the issue.
+    Enter 3 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 3: Add device 1001 to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device added to the queue".
+
+Step 4: Add device 1002 to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 1002 as the asset ID.
+  Expected Result: The program prints "Device added to the queue".
+
+Step 5: View the waiting devices
+    Select menu option 6 (View Waiting Devices).
+  Expected Result:
+"Waiting devices: 1001 1002"
+"Next device: 1001"
+"Total waiting: 2"
+
+Step 6: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 8 passes.
+
+======================================================================
+Test Case 9 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that the same device cannot be queued twice.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1001 to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device added to the queue".
+
+Step 3: Attempt to queue device 1001
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device is already waiting!".
+
+Step 4: View the waiting devices
+    Select menu option 6 (View Waiting Devices).
+  Expected Result:
+"Waiting devices: 1001"
+"Next device: 1001"
+"Total waiting: 1"
+
+Step 5: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 9 passes.
+
+======================================================================
+Test Case 10 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a device that is not registered cannot be queued.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Attempt to queue device 9999
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 9999 as the asset ID.
+  Expected Result: The program prints "Device not found!".
+
+Step 2: View the waiting devices
+    Select menu option 6 (View Waiting Devices).
+  Expected Result: The program prints "No devices waiting.".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 10 passes.
+
+======================================================================
+Test Case 11 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that the front device leaves the queue and is recorded in the completed log.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1001 to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device added to the queue".
+
+Step 3: Process the next device
+    Select menu option 7 (Process Next Device).
+  Expected Result: The program prints "Maintenance finished for device 1001".
+
+Step 4: View the completed maintenance log
+    Select menu option 8 (View Completed Maintenance).
+  Expected Result:
+"Completed maintenance (last one first):"
+"1001"
+"Last completed: 1001"
+"Total completed: 1"
+
+Step 5: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 11 passes.
+
+======================================================================
+Test Case 12 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a process request is made when the queue is empty.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Process the next device
+    Select menu option 7 (Process Next Device).
+  Expected Result: The program prints "No devices waiting".
+
+Step 2: View the completed maintenance log
+    Select menu option 8 (View Completed Maintenance).
+  Expected Result: The program prints "No completed maintenance.".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 12 passes.
+
+======================================================================
+Test Case 13 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that undoing the last completed service returns the device to the end of the queue.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1001 to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device added to the queue".
+
+Step 3: Process the next device
+    Select menu option 7 (Process Next Device).
+  Expected Result: The program prints "Maintenance finished for device 1001".
+
+Step 4: Undo the last completed service
+    Select menu option 9 (Undo Last Completed Maintenance).
+  Expected Result: The program prints "Service undone, device is waiting again".
+
+Step 5: View the waiting devices
+    Select menu option 6 (View Waiting Devices).
+  Expected Result:
+"Waiting devices: 1001"
+"Next device: 1001"
+"Total waiting: 1"
+
+Step 6: View the completed maintenance log
+    Select menu option 8 (View Completed Maintenance).
+  Expected Result: The program prints "No completed maintenance.".
+
+Step 7: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 13 passes.
+
+======================================================================
+Test Case 14 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that an undo is requested when the completed log is empty.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Undo the last completed service
+    Select menu option 9 (Undo Last Completed Maintenance).
+  Expected Result: The program prints "No completed service to undo".
+
+Step 2: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 14 passes.
+
+======================================================================
+Test Case 15 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that an undo is attempted for a device that was deleted after it was completed.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1001 to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device added to the queue".
+
+Step 3: Process the next device
+    Select menu option 7 (Process Next Device).
+  Expected Result: The program prints "Maintenance finished for device 1001".
+
+Step 4: Delete device 1001
+    Select menu option 2 (Delete Device).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device deleted".
+
+Step 5: Undo the last completed service
+    Select menu option 9 (Undo Last Completed Maintenance).
+  Expected Result: The program prints "Cannot undo this service".
+
+Step 6: View the completed maintenance log
+    Select menu option 8 (View Completed Maintenance).
+  Expected Result: The program prints "No completed maintenance.".
+
+Step 7: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 15 passes.
+
+======================================================================
+Test Case 16 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that two maintenance plans are stored, displayed and searched.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add maintenance plan 5001 for device 1001
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 5001 as the plan ID.
+    Enter 1001 as the asset ID.
+    Enter Replace fan as the plan details.
+  Expected Result: The program prints "Plan added".
+
+Step 3: Add maintenance plan 5002 for device 1001
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 5002 as the plan ID.
+    Enter 1001 as the asset ID.
+    Enter Clean dust as the plan details.
+  Expected Result: The program prints "Plan added".
+
+Step 4: Display all maintenance plans
+    Select menu option 13 (Display All Maintenance Plans).
+  Expected Result:
+"Plan id: 5001 | Asset id: 1001 | Details: Replace fan"
+"Plan id: 5002 | Asset id: 1001 | Details: Clean dust"
+
+Step 5: Search for maintenance plan 5001
+    Select menu option 12 (Search Maintenance Plan).
+    Enter 5001 as the plan ID.
+  Expected Result: The program prints "Plan id: 5001 | Asset id: 1001 | Details: Replace fan".
+
+Step 6: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 16 passes.
+
+======================================================================
+Test Case 17 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a plan that reuses a plan ID already registered is refused.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add maintenance plan 5001 for device 1001
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 5001 as the plan ID.
+    Enter 1001 as the asset ID.
+    Enter Replace fan as the plan details.
+  Expected Result: The program prints "Plan added".
+
+Step 3: Attempt to add maintenance plan 5001
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 5001 as the plan ID.
+  Expected Result: The program prints "Plan id already registered".
+
+Step 4: Display all maintenance plans
+    Select menu option 13 (Display All Maintenance Plans).
+  Expected Result: The program prints "Plan id: 5001 | Asset id: 1001 | Details: Replace fan".
+
+Step 5: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 17 passes.
+
+======================================================================
+Test Case 18 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a plan ID of zero is refused.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Attempt to add maintenance plan 0
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 0 as the plan ID.
+  Expected Result: The program prints "Invalid plan id".
+
+Step 2: Display all maintenance plans
+    Select menu option 13 (Display All Maintenance Plans).
+  Expected Result: The program prints "The list is empty".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 18 passes.
+
+======================================================================
+Test Case 19 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a plan is added for a device that is not registered.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Attempt to add maintenance plan 5001
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 5001 as the plan ID.
+    Enter 9999 as the asset ID.
+  Expected Result: The program prints "Device not found!".
+
+Step 2: Display all maintenance plans
+    Select menu option 13 (Display All Maintenance Plans).
+  Expected Result: The program prints "The list is empty".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 19 passes.
+
+======================================================================
+Test Case 20 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a delete and a search are made for a plan ID that does not exist.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Delete maintenance plan 7777
+    Select menu option 11 (Delete Maintenance Plan).
+    Enter 7777 as the plan ID.
+  Expected Result: The program prints "Plan not found".
+
+Step 2: Search for maintenance plan 7777
+    Select menu option 12 (Search Maintenance Plan).
+    Enter 7777 as the plan ID.
+  Expected Result: The program prints "Plan not found".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 20 passes.
+
+======================================================================
+Test Case 21 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that one plan is deleted and the other is kept.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add maintenance plan 5001 for device 1001
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 5001 as the plan ID.
+    Enter 1001 as the asset ID.
+    Enter Replace fan as the plan details.
+  Expected Result: The program prints "Plan added".
+
+Step 3: Add maintenance plan 5002 for device 1001
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 5002 as the plan ID.
+    Enter 1001 as the asset ID.
+    Enter Clean dust as the plan details.
+  Expected Result: The program prints "Plan added".
+
+Step 4: Delete maintenance plan 5001
+    Select menu option 11 (Delete Maintenance Plan).
+    Enter 5001 as the plan ID.
+  Expected Result: The program prints "Plan deleted".
+
+Step 5: Display all maintenance plans
+    Select menu option 13 (Display All Maintenance Plans).
+  Expected Result: The program prints "Plan id: 5002 | Asset id: 1001 | Details: Clean dust".
+
+Step 6: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 21 passes.
+
+======================================================================
+Test Case 22 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that the devices are printed with the highest priority first.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 1 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1002
+    Select menu option 1 (Add New Device).
+    Enter 1002 as the asset ID.
+    Enter PC as the device type.
+    Enter No display as the issue.
+    Enter 3 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 3: Add device 1003
+    Select menu option 1 (Add New Device).
+    Enter 1003 as the asset ID.
+    Enter Printer as the device type.
+    Enter Paper jam as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 4: Display the devices sorted by priority
+    Select menu option 14 (Display Devices Sorted by Priority).
+  Expected Result:
+"1002 | PC | No display | Available | Priority: 3"
+"1003 | Printer | Paper jam | Available | Priority: 2"
+"1001 | Laptop | Overheating | Available | Priority: 1"
+
+Step 5: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 22 passes.
+
+======================================================================
+Test Case 23 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that the priority view and the traversals are requested on an empty register.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Display the devices sorted by priority
+    Select menu option 14 (Display Devices Sorted by Priority).
+  Expected Result: The program prints "No devices".
+
+Step 2: Display the BST traversals
+    Select menu option 15 (Display BST Traversals).
+  Expected Result: The program prints "No devices".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 23 passes.
+
+======================================================================
+Test Case 24 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that the inorder and preorder traversals of the register are printed.
+Test case type: Normal.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 2001
+    Select menu option 1 (Add New Device).
+    Enter 2001 as the asset ID.
+    Enter PC as the device type.
+    Enter No display as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 3 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 3: Add device 3001
+    Select menu option 1 (Add New Device).
+    Enter 3001 as the asset ID.
+    Enter Printer as the device type.
+    Enter Paper jam as the issue.
+    Enter 1 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 4: Add device 2501
+    Select menu option 1 (Add New Device).
+    Enter 2501 as the asset ID.
+    Enter Server as the device type.
+    Enter Fan noise as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 5: Display the BST traversals
+    Select menu option 15 (Display BST Traversals).
+  Expected Result:
+"Inorder:"
+"1001 | Laptop | Overheating | Available | Priority: 3"
+"2001 | PC | No display | Available | Priority: 2"
+"2501 | Server | Fan noise | Available | Priority: 2"
+"3001 | Printer | Paper jam | Available | Priority: 1"
+"Preorder:"
+"2001 | PC | No display | Available | Priority: 2"
+"1001 | Laptop | Overheating | Available | Priority: 3"
+"3001 | Printer | Paper jam | Available | Priority: 1"
+"2501 | Server | Fan noise | Available | Priority: 2"
+
+Step 6: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 24 passes.
+
+======================================================================
+Test Case 25 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a tree node with two children is deleted and the order of the register is kept.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 2001
+    Select menu option 1 (Add New Device).
+    Enter 2001 as the asset ID.
+    Enter PC as the device type.
+    Enter No display as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 3 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 3: Add device 3001
+    Select menu option 1 (Add New Device).
+    Enter 3001 as the asset ID.
+    Enter Printer as the device type.
+    Enter Paper jam as the issue.
+    Enter 1 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 4: Add device 2501
+    Select menu option 1 (Add New Device).
+    Enter 2501 as the asset ID.
+    Enter Server as the device type.
+    Enter Fan noise as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 5: Delete device 2001
+    Select menu option 2 (Delete Device).
+    Enter 2001 as the asset ID.
+  Expected Result: The program prints "Device deleted".
+
+Step 6: Display the BST traversals
+    Select menu option 15 (Display BST Traversals).
+  Expected Result:
+"Inorder:"
+"1001 | Laptop | Overheating | Available | Priority: 3"
+"2501 | Server | Fan noise | Available | Priority: 2"
+"3001 | Printer | Paper jam | Available | Priority: 1"
+"Preorder:"
+"2501 | Server | Fan noise | Available | Priority: 2"
+"1001 | Laptop | Overheating | Available | Priority: 3"
+"3001 | Printer | Paper jam | Available | Priority: 1"
+
+Step 7: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 25 passes.
+
+======================================================================
+Test Case 26 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a device that is waiting in the queue cannot be deleted.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add device 1001 to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device added to the queue".
+
+Step 3: Attempt to delete device 1001
+    Select menu option 2 (Delete Device).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device is waiting in the queue, cannot delete it".
+
+Step 4: Display all devices
+    Select menu option 4 (Display All Devices).
+  Expected Result: The program prints "1001 | Laptop | Overheating | Waiting | Priority: 2".
+
+Step 5: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 26 passes.
+
+======================================================================
+Test Case 27 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a device is deleted together with its maintenance plan.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Add device 1001
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+    Enter Laptop as the device type.
+    Enter Overheating as the issue.
+    Enter 2 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Add maintenance plan 5001 for device 1001
+    Select menu option 10 (Add Maintenance Plan).
+    Enter 5001 as the plan ID.
+    Enter 1001 as the asset ID.
+    Enter Replace fan as the plan details.
+  Expected Result: The program prints "Plan added".
+
+Step 3: Delete device 1001
+    Select menu option 2 (Delete Device).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "Device deleted".
+
+Step 4: Display all maintenance plans
+    Select menu option 13 (Display All Maintenance Plans).
+  Expected Result: The program prints "The list is empty".
+
+Step 5: Display all devices
+    Select menu option 4 (Display All Devices).
+  Expected Result: The program prints "No devices".
+
+Step 6: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 27 passes.
+
+======================================================================
+Test Case 28 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a non-numeric menu choice is entered.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Enter a non-numeric menu choice
+    Enter abc at the menu prompt instead of a number.
+  Expected Result: The program prints "Invalid Choice! Please try again.".
+
+Step 2: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 28 passes.
+
+======================================================================
+Test Case 29 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a menu choice outside the printed range is entered.
+Test case type: Invalid input.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Enter menu choice 99
+    Enter 99 at the menu prompt.
+  Expected Result: The program prints "Invalid Choice! Please try again.".
+
+Step 2: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 29 passes.
+
+======================================================================
+Test Case 30 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a blank line is typed for a text field.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Attempt to add device 1001 with a blank device type
+    Select menu option 1 (Add New Device).
+    Enter 1001 as the asset ID.
+Press Enter on the device type prompt and leave the line blank.
+    Enter No display on the next prompt.
+    Enter 2 on the next prompt.
+    Enter 3 as the priority.
+  Expected Result: The program prints "Device added".
+
+Step 2: Search for device 1001
+    Select menu option 3 (Search Device).
+    Enter 1001 as the asset ID.
+  Expected Result: The program prints "1001 | No display | 2 | Available | Priority: 3".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 30 passes.
+
+======================================================================
+Test Case 31 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that every registered device is placed in the waiting queue.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Register 100 devices from 2000 to 2099
+    Select menu option 1 (Add New Device) once for each device.
+    Enter 2000 as the first asset ID, then 2001, and continue up to 2099.
+    Enter PC as the device type, No display as the issue and 2 as the priority for every device.
+  Expected Result: The program prints "Device added" once for each of the 100 registrations.
+
+Step 2: Add all 100 devices to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue) once for each device.
+    Enter the asset ID of the device, from 2000 up to 2099.
+  Expected Result: The program prints "Device added to the queue" once for each of the 100 devices.
+
+Step 3: View the waiting devices
+    Select menu option 6 (View Waiting Devices).
+  Expected Result: The program prints "Waiting devices:" followed by the 100 asset IDs from 2000 to 2099, then "Next device: 2000" and "Total waiting: 100".
+
+Step 4: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 31 passes.
+
+======================================================================
+Test Case 32 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a device is added when the register already holds 100 devices.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Register 100 devices from 2000 to 2099
+    Select menu option 1 (Add New Device) once for each device.
+    Enter 2000 as the first asset ID and continue up to 2099.
+    Enter PC as the device type, No display as the issue and 2 as the priority for every device.
+  Expected Result: The program prints "Device added" once for each of the 100 registrations.
+
+Step 2: Attempt to add device 9999
+    Select menu option 1 (Add New Device).
+    Enter 9999 as the asset ID.
+  Expected Result: The program prints "Device list is full".
+
+Step 3: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 32 passes.
+
+======================================================================
+Test Case 33 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that a device is processed when the completed log already holds 100 services.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Register 100 devices from 2000 to 2099
+    Select menu option 1 (Add New Device) once for each device.
+    Enter 2000 as the first asset ID and continue up to 2099.
+    Enter PC as the device type, No display as the issue and 2 as the priority for every device.
+  Expected Result: The program prints "Device added" once for each of the 100 registrations.
+
+Step 2: Queue and process the 100 devices one by one
+    Select menu option 5 (Add Device to Maintenance Queue) and enter the asset ID.
+    Select menu option 7 (Process Next Device).
+Repeat the two choices for every device from 2000 up to 2099.
+  Expected Result: Each queue choice prints "Device added to the queue" and each process choice prints "Maintenance finished for device" followed by the asset ID, until the completed log holds 100 services.
+
+Step 3: Queue device 2000 again and attempt to process it
+    Select menu option 5 (Add Device to Maintenance Queue) and enter 2000.
+    Select menu option 7 (Process Next Device).
+  Expected Result: The queue choice prints "Device added to the queue" and the process choice prints "Stack is Full, cannot service more devices", because the log already holds 100 services.
+
+Step 4: View the completed maintenance log
+    Select menu option 8 (View Completed Maintenance).
+  Expected Result: The program prints "Completed maintenance (last one first):", then the 100 asset IDs from 2099 down to 2000, then "Last completed: 2099" and "Total completed: 100".
+
+Step 5: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 33 passes.
+
+======================================================================
+Test Case 34 : Device Maintenance Scheduler
+======================================================================
+
+Test Scenario
+-------------
+This test case verifies that an undo is requested when the maintenance queue is full.
+Test case type: Edge case.
+Initial state: the device register, the maintenance queue, the completed services log and the maintenance plan list are all empty, because the program starts with no saved data.
+
+Step 1: Register 100 devices from 3000 to 3099
+    Select menu option 1 (Add New Device) once for each device.
+    Enter 3000 as the first asset ID and continue up to 3099.
+    Enter PC as the device type, No display as the issue and 2 as the priority for every device.
+  Expected Result: The program prints "Device added" once for each of the 100 registrations.
+
+Step 2: Add all 100 devices to the maintenance queue
+    Select menu option 5 (Add Device to Maintenance Queue) once for each device.
+    Enter the asset ID of the device, from 3000 up to 3099.
+  Expected Result: The program prints "Device added to the queue" once for each of the 100 devices.
+
+Step 3: Process the front device
+    Select menu option 7 (Process Next Device).
+  Expected Result: The program prints "Maintenance finished for device 3000".
+
+Step 4: Queue device 3000 again
+    Select menu option 5 (Add Device to Maintenance Queue).
+    Enter 3000 as the asset ID.
+  Expected Result: The program prints "Device added to the queue".
+
+Step 5: Attempt to undo the last completed service
+    Select menu option 9 (Undo Last Completed Maintenance).
+  Expected Result: The program prints "Queue is Full, cannot undo".
+
+Step 6: View the completed maintenance log
+    Select menu option 8 (View Completed Maintenance).
+  Expected Result:
+"Completed maintenance (last one first):"
+"3000"
+"Last completed: 3000"
+"Total completed: 1"
+
+Step 7: Exit the program
+    Select menu option 16 (Exit).
+  Expected Result: The program prints "Exiting program.".
+
+Final Test Result
+-----------------
+Every step produced the output listed above, with no unexpected message and no change to the data structures beyond the one described in the step.
+Conclusion: Test Case 34 passes.
